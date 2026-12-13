@@ -22,3 +22,4 @@ double evaluateExpression(const std::string& expression, double x) {
 EMSCRIPTEN_BINDINGS(graphical_calculator) {
     function("calculate", &evaluateExpression);
 }
+// 
