@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -7,67 +7,63 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="topbar">
-    <div class="brand"><span class="brand-mark">ƒ</span><div><strong>Графический калькулятор</strong><small>Простой инструмент для построения графиков</small></div></div>
-    <div class="status"><span class="status-dot"></span> C++ / WebAssembly</div>
-  </header>
 
-  <main class="layout">
-    <aside class="sidebar">
-      <div class="panel-heading"><div><h1>Выражения</h1><p>Каждая строка — отдельный график</p></div><button id="add-expression" class="icon-button" title="Добавить выражение">＋</button></div>
-      <div id="expressions" class="expressions">
-        <div class="expression-row">
-          <span class="expression-color" style="--graph-color:#6d72e8"></span>
-          <input class="expression-input" value="sin(x)" aria-label="Выражение">
-          <button class="remove-expression" title="Удалить">×</button>
-        </div>
-      </div>
-      <button id="plot-all" class="primary-button">Построить графики</button>
-      <div class="hint">
-        <strong>Примеры</strong>
-        <button class="example" data-value="sin(x)">sin(x)</button>
-        <button class="example" data-value="x^2">x^2</button>
-        <button class="example" data-value="cos(x)">cos(x)</button>
-        <button class="example" data-value="sqrt(abs(x))">sqrt(abs(x))</button>
-      </div>
-      <div class="history">
-        <div class="history-title"><h2>История</h2><span>текущий сеанс</span></div>
-        <div id="history-list" class="history-list"><p class="empty-history">Здесь появятся ваши выражения</p></div>
-      </div>
-      <div class="help">
-        <strong>Поддерживаемые операции</strong>
-        <p>+ − × ÷ · степень <code>^</code></p>
-        <p>sin, cos, tan, sqrt, abs, log, ln, exp</p>
-        <p>Константы: pi, e. Переменная: x.</p>
-      </div>
-    </aside>
+    <main class="layout">
+        <aside class="sidebar">
+            <div class="panel-heading"><div><h1>Выражения</h1><p>Каждая строка — отдельный график</p></div><button id="add-expression" class="icon-button" title="Добавить выражение">＋</button></div>
+            <div id="expressions" class="expressions">
+                <div class="expression-row">
+                    <span class="expression-color" style="--graph-color:#6d72e8"></span>
+                    <input class="expression-input" value="sin(x)" aria-label="Выражение">
+                    <button class="remove-expression" title="Удалить">×</button>
+                </div>
+            </div>
+            <button id="plot-all" class="primary-button">Построить графики</button>
+            <div class="hint">
+                <strong>Примеры</strong>
+                <button class="example" data-value="sin(x)">sin(x)</button>
+                <button class="example" data-value="x^2">x^2</button>
+                <button class="example" data-value="cos(x)">cos(x)</button>
+                <button class="example" data-value="sqrt(abs(x))">sqrt(abs(x))</button>
+            </div>
+            <div class="history">
+                <div class="history-title"><h2>История</h2><span>текущий сеанс</span></div>
+                <div id="history-list" class="history-list"><p class="empty-history">Здесь появятся ваши выражения</p></div>
+            </div>
+            <div class="help">
+                <strong>Поддерживаемые операции</strong>
+                <p>+ − × ÷ · степень <code>^</code></p>
+                <p>sin, cos, tan, sqrt, abs, log, ln, exp</p>
+                <p>Константы: pi, e. Переменная: x.</p>
+            </div>
+        </aside>
 
-    <section class="workspace">
-      <div class="graph-toolbar">
-        <div><strong>Координатная плоскость</strong><span id="graph-status">Введите выражение и постройте график</span></div>
-        <div class="toolbar-actions">
-          <button id="zoom-out" title="Уменьшить">−</button>
-          <button id="zoom-in" title="Увеличить">＋</button>
-          <button id="reset-view">Сбросить вид</button>
-        </div>
-      </div>
-      <div class="canvas-wrap">
-        <canvas id="graph"></canvas>
-        <div class="canvas-tip">Колёсико — масштаб · Перетаскивание — перемещение</div>
-      </div>
-      <div class="bottom-note"><span>Масштаб: <b id="scale-label">1.0×</b></span><span>Графики обновляются в этом окне</span></div>
-    </section>
-  </main>
+        <section class="workspace">
+            <div class="graph-toolbar">
+                <div><strong>Координатная плоскость</strong><span id="graph-status">Введите выражение и постройте график</span></div>
+                <div class="toolbar-actions">
+                    <button id="zoom-out" title="Уменьшить">−</button>
+                    <button id="zoom-in" title="Увеличить">＋</button>
+                    <button id="reset-view">Сбросить вид</button>
+                </div>
+            </div>
+            <div class="canvas-wrap">
+                <canvas id="graph"></canvas>
+                <div class="canvas-tip">Колёсико — масштаб · Перетаскивание — перемещение</div>
+            </div>
+            <div class="bottom-note"><span>Масштаб: <b id="scale-label">1.0×</b></span><span>Графики обновляются в этом окне</span></div>
+        </section>
+    </main>
 
-  <script>
-    var Module = {
-      onRuntimeInitialized: function () {
-        window.mathReady = true;
-        window.dispatchEvent(new Event("math-ready"));
-      }
-    };
-  </script>
-  <script src="app.js"></script>
-  <script src="build/calculator.js"></script>
+    <script>
+        var Module = {
+            onRuntimeInitialized: function () {
+                window.mathReady = true;
+                window.dispatchEvent(new Event("math-ready"));
+            }
+        };
+    </script>
+    <script src="calculator.js"></script>
+    <script src="app.js"></script>
 </body>
 </html>
