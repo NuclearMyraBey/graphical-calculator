@@ -212,7 +212,7 @@ class ExpressionList {
     const input = document.createElement("input");
     input.className = "expression-input";
     input.value = value;
-    input.placeholder = "Например: sin(x)";
+    input.placeholder = "Например: x^2";
     input.setAttribute("aria-label", "Выражение");
 
     const removeButton = document.createElement("button");
@@ -353,8 +353,8 @@ class CalculatorApp {
     this.graph.setGraphs(graphs);
     this.history.add(expressions);
     this.setStatus(graphs.length
-      ? `Построено графиков: ${graphs.length}`
-      : "Проверьте выражение: его не удалось распознать");
+      ? `Готово! Графиков: ${graphs.length}`
+      : "Не получилось прочитать формулу. Проверьте скобки и знаки, например 2*x");
   }
 
   looksLikeDomainLimitedFunction(expression) {
