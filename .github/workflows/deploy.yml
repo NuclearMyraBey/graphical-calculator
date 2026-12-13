@@ -1,4 +1,3 @@
-
 name: Deploy Graphical Calculator
 
 on:
@@ -38,6 +37,7 @@ jobs:
             -Isrc/core \
             -Isrc/parser \
             --bind \
+            -fexceptions \
             -O2 \
             -o src/web/calculator.js
 
@@ -61,4 +61,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-
