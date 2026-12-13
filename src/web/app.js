@@ -1,4 +1,4 @@
-const GRAPH_COLORS = ["#6d72e8", "#e36f85", "#32a887", "#e0a13c", "#8d66c7", "#3997c7"];
+﻿const GRAPH_COLORS = ["#6d72e8", "#e36f85", "#32a887", "#e0a13c", "#8d66c7", "#3997c7"];
 
 class GraphView {
   constructor(canvas) {
@@ -143,7 +143,7 @@ class GraphView {
 
       for (let screenX = 0; screenX <= width; screenX += 1.5) {
         const x = this.toMath(screenX, 0).x;
-        const y = Module.evaluate(graph.expression, x);
+        const y = Module.calculate(graph.expression, x);
         const point = this.toScreen(x, y);
         const isVisible = Number.isFinite(y) && Math.abs(point.y) < height * 8;
         const hasJump = previousY !== null && Math.abs(point.y - previousY) > height * 0.8;
@@ -340,7 +340,7 @@ class CalculatorApp {
 
     expressions.forEach((value, index) => {
       const expression = value.replace(/^y\s*=\s*/i, "");
-      const testValue = Module.evaluate(expression, 0.37);
+      const testValue = Module.calculate(expression, 0.37);
 
       if (!Number.isNaN(testValue) || this.looksLikeDomainLimitedFunction(expression)) {
         graphs.push({
