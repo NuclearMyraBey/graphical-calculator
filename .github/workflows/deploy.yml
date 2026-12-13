@@ -4,7 +4,7 @@ name: Deploy Graphical Calculator
 on:
   push:
     branches:
-      - main
+      - master
   workflow_dispatch:
 
 permissions:
@@ -29,8 +29,6 @@ jobs:
 
       - name: Compile C++ to WebAssembly
         run: |
-          mkdir -p web
-
           em++ \
             src/main.cpp \
             src/core/Expression.cpp \
@@ -41,7 +39,7 @@ jobs:
             -Isrc/parser \
             --bind \
             -O2 \
-            -o web/calculator.js
+            -o src/web/calculator.js
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
@@ -49,17 +47,18 @@ jobs:
       - name: Upload website
         uses: actions/upload-pages-artifact@v3
         with:
-          path: web
+          path: src/web
 
   deploy:
+    runs-on: ubuntu-latest
+    needs: build
+
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-
-    runs-on: ubuntu-latest
-    needs: build
 
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
