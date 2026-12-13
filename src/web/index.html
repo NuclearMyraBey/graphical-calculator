@@ -10,11 +10,12 @@
 
     <main class="layout">
         <aside class="sidebar">
-            <div class="panel-heading"><div><h1>Выражения</h1><p>Каждая строка — отдельный график</p></div><button id="add-expression" class="icon-button" title="Добавить выражение">＋</button></div>
+            <div class="panel-heading"><div><h1>Что нарисуем?</h1><p>Напишите формулу и нажмите Enter</p></div><button id="add-expression" class="icon-button" title="Добавить выражение">＋</button></div>
             <div id="expressions" class="expressions"></div>
-            <button id="plot-all" class="primary-button">Построить графики</button>
+            <button id="plot-all" class="primary-button">Нарисовать график</button>
             <div class="hint">
-                <strong>Примеры</strong>
+                <strong>Попробуйте пример</strong>
+                <button class="example" data-value="abs(x)^(2/3)+0.9*sqrt(3.3-x^2)*sin(30*x)">♥ сердце</button>
                 <button class="example" data-value="sin(x)">sin(x)</button>
                 <button class="example" data-value="x^2">x^2</button>
                 <button class="example" data-value="cos(x)">cos(x)</button>
@@ -43,9 +44,9 @@
             </div>
             <div class="canvas-wrap">
                 <canvas id="graph"></canvas>
-                <div class="canvas-tip">Колёсико — масштаб · Перетаскивание — перемещение</div>
+                <div class="canvas-tip">Тяните, чтобы двигать. Кнопки + и − меняют масштаб</div>
             </div>
-            <div class="bottom-note"><span>Масштаб: <b id="scale-label">1.0×</b></span><span>Графики обновляются в этом окне</span></div>
+            <div class="bottom-note"><span>Масштаб: <b id="scale-label">1.0×</b></span></div>
         </section>
     </main>
 
