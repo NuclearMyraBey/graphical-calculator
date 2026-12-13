@@ -1,4 +1,4 @@
-﻿const GRAPH_COLORS = ["#6d72e8", "#e36f85", "#32a887", "#e0a13c", "#8d66c7", "#3997c7"];
+const GRAPH_COLORS = ["#6d72e8", "#e36f85", "#32a887", "#e0a13c", "#8d66c7", "#3997c7"];
 
 class GraphView {
   constructor(canvas) {
@@ -373,6 +373,7 @@ class CalculatorApp {
 
   start() {
     this.expressionList.add("sin(x)");
+    this.plot();
   }
 }
 
